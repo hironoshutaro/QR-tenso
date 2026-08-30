@@ -4,7 +4,7 @@ QRコードを使って、テキストやファイルを端末間で受け渡す
 
 ## 公開版
 
-GitHub Pages: 公開後にURLを追記します。
+GitHub Pages: https://hironoshutaro.github.io/QR-tenso/
 
 ## 主な機能
 
