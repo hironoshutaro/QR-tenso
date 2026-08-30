@@ -1,0 +1,271 @@
+:root {
+  color-scheme: light;
+  font-family:
+    system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans',
+    'Yu Gothic UI', sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --amane-color-accent: #5ab5b2;
+  --amane-color-accent-hover: #3f9693;
+  --amane-color-accent-text: #102b2a;
+  --amane-color-background: #f4f6f6;
+  --amane-color-surface: #ffffff;
+  --amane-color-surface-soft: #edf1f1;
+  --amane-color-text: #202525;
+  --amane-color-text-muted: #5d6868;
+  --amane-color-border: #d9dfdf;
+  --amane-color-focus: #368f8c;
+  --amane-color-danger: #b72f42;
+  --amane-color-danger-hover: #9d2536;
+  --amane-color-danger-text: #ffffff;
+  --amane-color-error: #b72f42;
+  --amane-shadow-surface: 0 8px 24px rgb(24 45 45 / 10%);
+  --amane-radius-small: 6px;
+  --amane-space-1: 0.25rem;
+  --amane-space-2: 0.5rem;
+  --amane-space-3: 0.75rem;
+  --amane-space-4: 1rem;
+  --amane-space-5: 1.5rem;
+  --amane-space-6: 2rem;
+  --amane-motion-fast: 180ms;
+  --amane-motion-standard: 300ms;
+  --amane-easing-standard: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --amane-color-accent: #68c4c0;
+  --amane-color-accent-hover: #7bcfcb;
+  --amane-color-accent-text: #102827;
+  --amane-color-background: #141818;
+  --amane-color-surface: #202626;
+  --amane-color-surface-soft: #2a3131;
+  --amane-color-text: #edf2f2;
+  --amane-color-text-muted: #b7c2c2;
+  --amane-color-border: #3c4646;
+  --amane-color-focus: #78d2ce;
+  --amane-color-danger: #e06b7a;
+  --amane-color-danger-hover: #ed8190;
+  --amane-color-danger-text: #2e0d12;
+  --amane-color-error: #ff94a1;
+  --amane-shadow-surface: 0 8px 28px rgb(0 0 0 / 28%);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0;
+  color: var(--amane-color-text);
+  background: var(--amane-color-background);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.qr-layout {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.qr-topbar {
+  position: sticky;
+  z-index: 20;
+  inset-block-start: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 4.25rem;
+  padding: max(0.75rem, env(safe-area-inset-top))
+    max(1rem, env(safe-area-inset-right)) 0.75rem
+    max(1rem, env(safe-area-inset-left));
+  border-block-end: 1px solid var(--amane-color-border);
+  background: color-mix(in srgb, var(--amane-color-background) 88%, transparent);
+  backdrop-filter: blur(16px);
+}
+
+.qr-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  color: var(--amane-color-text);
+  border-radius: var(--amane-radius-small);
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.qr-brand svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: var(--amane-color-accent-hover);
+  stroke-width: 1.7;
+}
+
+.theme-control {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--amane-color-text-muted);
+  font-size: 0.8125rem;
+  font-weight: 650;
+}
+
+.theme-control select {
+  min-height: 2.5rem;
+  padding: 0.45rem 0.65rem;
+  color: var(--amane-color-text);
+  border: 1px solid var(--amane-color-border);
+  border-radius: var(--amane-radius-small);
+  background: var(--amane-color-surface-soft);
+}
+
+.amane-skip-link {
+  position: fixed;
+  z-index: 100;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  padding: 0.625rem 0.875rem;
+  color: var(--amane-color-accent-text);
+  border-radius: var(--amane-radius-small);
+  background: var(--amane-color-accent);
+  transform: translateY(-200%);
+}
+
+.amane-skip-link:focus {
+  transform: translateY(0);
+}
+
+.amane-portal-main {
+  display: flex;
+  flex-direction: column;
+  width: min(76rem, 100%);
+  min-height: calc(100vh - 4.25rem);
+  margin-inline: auto;
+  padding: 1.25rem clamp(1.25rem, 6vw, 4.5rem) 4rem;
+}
+
+.amane-button {
+  min-height: 2.75rem;
+  padding: 0.625rem 1rem;
+  color: var(--amane-color-accent-text);
+  border: 1px solid transparent;
+  border-radius: var(--amane-radius-small);
+  background: var(--amane-color-accent);
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.amane-button--primary:hover:not(:disabled) {
+  background: var(--amane-color-accent-hover);
+}
+
+.amane-button--secondary,
+.amane-button--tertiary {
+  color: var(--amane-color-text);
+  border-color: var(--amane-color-border);
+  background: var(--amane-color-surface-soft);
+}
+
+.amane-button--tertiary {
+  background: transparent;
+}
+
+.amane-button--danger {
+  color: var(--amane-color-danger-text);
+  background: var(--amane-color-danger);
+}
+
+.amane-button--danger:hover:not(:disabled) {
+  background: var(--amane-color-danger-hover);
+}
+
+.amane-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.52;
+}
+
+.amane-button:focus-visible,
+.qr-brand:focus-visible,
+.theme-control select:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--amane-color-focus) 42%, transparent);
+  outline-offset: 2px;
+}
+
+.amane-card {
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--amane-color-border);
+  border-radius: var(--amane-radius-small);
+  background: var(--amane-color-surface);
+  box-shadow: var(--amane-shadow-surface);
+}
+
+.amane-page-header__eyebrow {
+  margin: 0;
+  color: var(--amane-color-text-muted);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.amane-portal-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin-block-start: auto;
+  padding-block-start: clamp(3rem, 9vw, 5.5rem);
+  color: var(--amane-color-text-muted);
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+
+.amane-portal-footer__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.amane-portal-footer__privacy {
+  display: grid;
+  gap: 0.125rem;
+  margin: 0;
+}
+
+.amane-portal-footer__privacy strong {
+  color: var(--amane-color-text);
+}
+
+@media (max-width: 32rem) {
+  .theme-control > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
